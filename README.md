@@ -17,7 +17,7 @@ Transform structured inbound lead data into actionable qualification decisions u
 Originally developed as part of Builder Track 2027, this project evolved into a standalone commercial agent skill following an inbound invitation from Agensi.
 
 **Marketplace:** Agensi  
-**Status:** Submitted for review on December 3, 2026.
+**Status:** Approved and live on Agensi as of December 4, 2026 (IST).
 
 ## Business Problem
 
