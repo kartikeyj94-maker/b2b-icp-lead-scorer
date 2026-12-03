@@ -1,0 +1,6 @@
+company,email,full_name,company_size,budget_range,industry,job_title,source
+TechNova,alex@example.com,Alex Demo,201-1000,100k+,technology,c-level,demo_request
+FinCore,sam@example.com,Sam Demo,51-200,50k-100k,finance,vp,pricing_page
+RetailWorks,jamie@example.com,Jamie Demo,11-50,10k-50k,retail,manager,webinar
+MicroBiz,taylor@example.com,Taylor Demo,1-10,<10k,other,individual,contact_form
+UnknownCo,jordan@example.com,Jordan Demo,,,technology,,demo_request

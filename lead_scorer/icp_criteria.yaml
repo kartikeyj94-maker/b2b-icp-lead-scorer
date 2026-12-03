@@ -1,0 +1,72 @@
+# ICP Lead Scorer — Criteria Configuration
+#
+# This file defines your Ideal Customer Profile (ICP) scoring rules.
+# Customise the weights and scoring tables for your business.
+#
+# HOW SCORING WORKS:
+#   Each field has a weight (points budget). Within that budget, specific
+#   values score 0–100%. The final score is a weighted sum across all configured fields. Missing or unmapped
+#   values contribute zero confirmed points and reduce coverage.
+#
+#   Example: company_size has weight 25. A "201-1000" company scores 90%
+#   of that budget → contributes 22.5 points toward the total.
+#
+# TIERS (not configurable — set by score thresholds in qualification below):
+#   hot (≥85), warm (≥min_score), cold (≥40), nurture (≥20), disqualified (<20)
+
+required_fields:
+  - email
+  - full_name
+  - company
+  - source
+
+qualification:
+  # Leads below this score go to your nurture queue instead of sales.
+  # Raise this to be more selective; lower it to let more leads through.
+  min_score: 60
+
+  # Weights must sum to 100.
+  # Increase a weight to make that field matter more to your scoring.
+  weights:
+    company_size: 25
+    budget_range: 30
+    industry:     20
+    job_title:    15
+    source:       10
+
+  # Scoring tables: map specific values to a score from 0–100.
+  # Unmapped values are unknown, not confirmed zero. Keys are case-insensitive.
+  scoring:
+    company_size:
+      "1-10":      10   # Too small for most B2B products
+      "11-50":     40
+      "51-200":    70
+      "201-1000":  90   # Sweet spot for most mid-market products
+      "1000+":    100   # Enterprise — highest fit
+
+    budget_range:
+      "<10k":      10
+      "10k-50k":   50
+      "50k-100k":  75
+      "100k+":    100
+
+    industry:
+      technology:  90
+      finance:     85
+      healthcare:  80
+      retail:      60
+      other:       40
+
+    job_title:
+      c-level:    100   # Economic buyer
+      vp:          85
+      director:    70
+      manager:     50
+      individual:  30   # Unlikely to have purchase authority
+
+    source:
+      demo_request:     100  # Highest buying intent
+      pricing_page:      90
+      webinar:           75
+      content_download:  50
+      contact_form:      40
